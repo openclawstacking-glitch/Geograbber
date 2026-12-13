@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "com.example.wifi_geograbber"
-    compileSdk = 35
+    compileSdk = 34
 
     defaultConfig {
         applicationId = "com.example.wifi_geograbber"
         minSdk = 28
-        targetSdk = 35
+        targetSdk = 34
         versionCode = 3
         versionName = "1.0.2"
 
