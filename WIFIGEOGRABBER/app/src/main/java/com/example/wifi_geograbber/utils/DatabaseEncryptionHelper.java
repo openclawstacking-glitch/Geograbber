@@ -226,7 +226,7 @@ public class DatabaseEncryptionHelper extends SQLiteOpenHelper {
      * Automatically creates a new database if file doesn't exist or is corrupted
      */
     public SQLiteDatabase openEncryptedDatabase() {
-        File dbFile = context.getDatabasePath(DATABASE_NAME);
+        File dbFile = getDbFile(context, DATABASE_NAME);
         
         try {
             boolean dbExists = dbFile.exists() && dbFile.length() > 0;
@@ -305,7 +305,7 @@ public class DatabaseEncryptionHelper extends SQLiteOpenHelper {
      * Open encrypted database in readonly mode (for MapActivity)
      */
     public SQLiteDatabase openEncryptedDatabaseReadonly() {
-        File dbFile = context.getDatabasePath(DATABASE_NAME);
+        File dbFile = getDbFile(context, DATABASE_NAME);
 
         try {
             if (!dbFile.exists() || dbFile.length() == 0) {
