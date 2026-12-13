@@ -683,26 +683,12 @@ public class DatabaseEncryptionHelper extends SQLiteOpenHelper {
      * Also migrates an existing internal-storage database on first call.
      */
     public static File getDbFile(Context context, String dbName) {
-        File extDir = context.getExternalFilesDir("databases");
-        if (extDir != null) {
-            extDir.mkdirs();
-            File extDb = new File(extDir, dbName);
-            if (!extDb.exists()) {
-                // One-time migration from internal storage
-                File intDb = new File(context.getApplicationInfo().dataDir + "/databases/" + dbName);
-                if (intDb.exists()) {
-                    try {
-                        copyFile(intDb, extDb);
-                        Log.i(TAG, "Migrated " + dbName + " → external storage");
-                    } catch (IOException e) {
-                        Log.w(TAG, "DB migration skipped: " + e.getMessage());
-                    }
-                }
-            }
-            return extDb;
+        // Use internal storage to avoid path construction bugs on some devices
+        File dbDir = new File(context.getApplicationInfo().dataDir, "databases");
+        if (!dbDir.exists()) {
+            dbDir.mkdirs();
         }
-        // External storage unavailable — use internal path directly
-        return new File(context.getApplicationInfo().dataDir + "/databases/" + dbName);
+        return new File(dbDir, dbName);
     }
 
     private static void copyFile(File src, File dst) throws IOException {
