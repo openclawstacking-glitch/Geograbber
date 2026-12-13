@@ -676,19 +676,12 @@ public class DatabaseEncryptionHelper extends SQLiteOpenHelper {
     }
 
     /**
-     * Returns the database File in external app-specific storage so it survives
-     * Studio reinstalls (adb install -r). Falls back to internal storage if
-     * external storage is unavailable.
-     *
-     * Also migrates an existing internal-storage database on first call.
+     * Returns the database File using standard Android database location.
+     * This uses the default Context.getDatabasePath() which returns the
+     * internal app-specific database directory.
      */
     public static File getDbFile(Context context, String dbName) {
-        // Use internal storage to avoid path construction bugs on some devices
-        File dbDir = new File(context.getApplicationInfo().dataDir, "databases");
-        if (!dbDir.exists()) {
-            dbDir.mkdirs();
-        }
-        return new File(dbDir, dbName);
+        return context.getDatabasePath(dbName);
     }
 
     private static void copyFile(File src, File dst) throws IOException {

@@ -59,15 +59,6 @@ public class MainActivityBase extends AppCompatActivity {
      * Use this variable to visually distinguish code versions.
      */
     public static final String APP_VERSION = "1.0.6";
-
-    /**
-     * Redirect all database files to external app-specific storage so they
-     * survive Studio reinstalls (adb install -r).
-     */
-    @Override
-    public File getDatabasePath(String name) {
-        return DatabaseEncryptionHelper.getDbFile(this, name);
-    }
     protected WifiManager wifiManager;
     protected LocationManager locationManager;
     protected BluetoothAdapter bluetoothAdapter;
