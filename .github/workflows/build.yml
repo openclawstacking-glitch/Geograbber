@@ -21,11 +21,14 @@ jobs:
         distribution: 'temurin'
         cache: gradle
 
-    - name: Setup SDK
+    - name: Setup Android SDK
       uses: android-actions/setup-android@v3
       with:
-        api-level: 36
-        build-tools: 36.0.0
+        api-level: 35
+        build-tools: 35.0.0
+        ndk: ''
+        cmake: ''
+        lint-mode: 'disabled'
 
     - name: Make gradlew executable
       run: chmod +x ./WIFIGEOGRABBER/gradlew

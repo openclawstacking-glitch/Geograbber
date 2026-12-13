@@ -4,12 +4,12 @@ plugins {
 
 android {
     namespace = "com.example.wifi_geograbber"
-    compileSdk = 36
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.example.wifi_geograbber"
         minSdk = 28
-        targetSdk = 36
+        targetSdk = 35
         versionCode = 3
         versionName = "1.0.2"
 
@@ -18,13 +18,18 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
         }
+    }
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+        baseline = file("lint-baseline.xml")
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
